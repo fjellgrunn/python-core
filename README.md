@@ -1,4 +1,10 @@
+[![Fjell Core · Python. Keys and shared operations.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-core.jpg)](https://getfjell.com/core.html?language=python)
+
+[Field guide](https://getfjell.com/core.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-core) · [Connections](https://getfjell.com/architecture.html?language=python#part-core) · [Playbook](https://github.com/fjellgrunn/python-core/blob/a52f559c3d45a30109ca53cae544a382e5309e34/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell core for Python
+
+> Use the shared key operations when several layers name the same record. Keep the order of parents intact through a round trip.
 
 **Source preview · Python 3.11+ · Apache-2.0**
 
