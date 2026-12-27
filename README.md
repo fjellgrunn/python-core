@@ -1,14 +1,26 @@
-[![Fjell Core · Python. Keys and shared operations.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-core.jpg)](https://getfjell.com/core.html?language=python)
+# fjell-core · Python
 
-[Field guide](https://getfjell.com/core.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-core) · [Connections](https://getfjell.com/architecture.html?language=python#part-core) · [Playbook](https://github.com/fjellgrunn/python-core/blob/a52f559c3d45a30109ca53cae544a382e5309e34/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+Defines Python protocols for reads, conditional writes and collection access. Copy an Item to another store and verify it by reading the destination.
 
-# Fjell core for Python
+[Source preview 0.1.0a1](https://github.com/fjellgrunn/python-core/tree/a52f559c3d45a30109ca53cae544a382e5309e34) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-> Use the shared key operations when several layers name the same record. Keep the order of parents intact through a round trip.
+## Copy one record
 
-**Source preview · Python 3.11+ · Apache-2.0**
+Read a source Item by its complete key. Insert it at the destination and compare the saved value with the source. A retry with identical content should leave the destination unchanged. A conflicting value requires a separate decision.
 
-Fjell reader, store and collection contracts with a verified copy operation.
+**Public API** · `Reader`, `Store`, `Collection`, `copy_verified`
+
+## Install in an application
+
+Use Python 3.11 or later with Git. Run this in a virtual environment.
+
+```sh
+python -m pip install 'fjell-core @ git+https://github.com/fjellgrunn/python-core@a52f559c3d45a30109ca53cae544a382e5309e34'
+```
+
+[API reference](https://getfjell.com/core.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-core) · [Dependencies](https://getfjell.com/architecture.html?language=python#part-core)
+
+## Implementation details
 
 A reader gets one complete Item by key. A store adds create-only insert,
 conditional full replacement and conditional removal. A collection adds direct-child
@@ -32,7 +44,7 @@ uses the same operation for SQL, files, SDK adapters and a cached replica.
 ## Component boundary
 
 - Python distribution `fjell-core` exposes `fjell_core`. See the [implementation](src/fjell_core/__init__.py) and [contract tests](tests).
-- Related Fjell dependencies in this language — [types](https://github.com/fjellgrunn/python-types)
+- Related libraries · [types](https://github.com/fjellgrunn/python-types)
 - The [component guide](https://getfjell.com/core.html) compares roles across languages. The [Python integration repository](https://github.com/fjellgrunn/python) assembles the components.
 - Use the checkout with Git available. Source dependencies, when present, use reviewed Git revisions. This preview has no package-registry release.
 
